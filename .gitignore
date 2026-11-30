@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+models/
+plots/
+*.png
+*.txt
+__MACOSX/
