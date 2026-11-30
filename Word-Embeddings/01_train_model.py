@@ -14,7 +14,7 @@ CORPUS_FOLDER and MODEL_NAME each time. Example:
     aper-clean/1920-1939   ->  1920-1939
     aper-clean/1940-1959   ->  1940-1959
 
-Point CORPUS_FOLDER at aper-clean itself to train one model on the whole corpus.
+Point CORPUS_FOLDER at sermons-text itself to train one model on the whole corpus.
 
 You may see "Exception ignored in: 'gensim.models.word2vec_inner.our_dot_float'"
 a few times while it trains. It's a known, harmless gensim bug (issue #3665):
