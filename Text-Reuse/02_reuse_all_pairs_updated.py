@@ -28,7 +28,7 @@ from common import OUTPUT_FOLDER, SCRIPT_DIR, jaccard, phrases, read_passages, s
 
 # --- Change these --------------------------------------------------------------
 
-CORPUS = "test"    # a folder of .txt files, or a .csv file with a "text" column
+CORPUS = "../ocr-results/combined"    # a folder of .txt files, or a .csv file with a "text" column
 PASSAGE_WORDS = 50       # cut long texts into passages of this many words (0 = keep whole)
 N = 5                   # words per phrase
 MATCH = 0.5             # keep pairs that share at least this share of their phrases

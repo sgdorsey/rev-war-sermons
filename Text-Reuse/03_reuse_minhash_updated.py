@@ -41,7 +41,7 @@ from common import OUTPUT_FOLDER, SCRIPT_DIR, phrases, read_passages, snippet
 
 # --- Change these --------------------------------------------------------------
 
-CORPUS = "test"         # a folder of .txt files, or a .csv file with a "text" column
+CORPUS = "../ocr-results/combined"         # a folder of .txt files, or a .csv file with a "text" column
 PASSAGE_WORDS = 75      # cut long texts into passages of this many words (0 = keep whole)
 N = 5                   # words per phrase
 MATCH = 0.5             # a match shares at least this share of its phrases (Jaccard)
