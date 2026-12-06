@@ -32,14 +32,14 @@ SCRIPT_DIR = Path(__file__).parent
 
 # --- Change these two lines for each model -------------------------------------
 
-CORPUS_FOLDER = SCRIPT_DIR / "sermons-text"
+CORPUS_FOLDER = SCRIPT_DIR / "../ocr-results/combined"
 MODEL_NAME = "sermons-all"
 
 # --- Training settings (keep them the same for every model you'll compare) -----
 
-VECTOR_SIZE = 100   # how many numbers (dimensions) describe each word
+VECTOR_SIZE = 50   # how many numbers (dimensions) describe each word
 WINDOW = 5          # how many words on each side count as "context"
-MIN_COUNT = 10      # ignore words that appear fewer times than this
+MIN_COUNT = 20      # ignore words that appear fewer times than this
 SG = 1              # 1 = skip-gram (predict the neighbors from the word); 0 = CBOW
 EPOCHS = 5          # how many times to read through the whole corpus
 
@@ -69,7 +69,7 @@ def read_corpus(folder):
 def main():
     if not CORPUS_FOLDER.exists():
         print(f"Can't find {CORPUS_FOLDER}")
-        print("Put the aper-clean folder inside this week's folder, or change CORPUS_FOLDER.")
+        print("change CORPUS_FOLDER.")
         return
 
     print(f"Reading {CORPUS_FOLDER} ...")

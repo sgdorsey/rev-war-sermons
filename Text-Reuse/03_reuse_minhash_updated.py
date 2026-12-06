@@ -44,7 +44,7 @@ from common import OUTPUT_FOLDER, SCRIPT_DIR, phrases, read_passages, snippet
 CORPUS = "../ocr-results/combined"         # a folder of .txt files, or a .csv file with a "text" column
 PASSAGE_WORDS = 75      # cut long texts into passages of this many words (0 = keep whole)
 N = 5                   # words per phrase
-MATCH = 0.5             # a match shares at least this share of its phrases (Jaccard)
+MATCH = 0.4             # a match shares at least this share of its phrases (Jaccard)
 MAX_PASSAGES = 300      # phrases in more passages than this are boilerplate
                         # (300 suited a corpus of 300,000 passages; set it for yours)
 LOOK_FOR = None         # also list the groups with these words: a regex, such as
