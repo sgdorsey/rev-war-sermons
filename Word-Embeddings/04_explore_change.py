@@ -29,7 +29,7 @@ SCRIPT_DIR = Path(__file__).parent
 
 # --- Settings ------------------------------------------------------------------
 
-WORD = "king"
+WORD = "america"
 
 # The same names, in the same order, as in 03_align_models.py
 MODEL_NAMES = ["pre-1776", "post-1776"]

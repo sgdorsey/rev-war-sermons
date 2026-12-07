@@ -34,10 +34,10 @@ SCRIPT_DIR = Path(__file__).parent
 # --- Settings ------------------------------------------------------------------
 
 MODEL_NAME = "post-1776"              # which model in models/ to use
-TARGET = "king"
+TARGET = "soldier"
 
-PATRIOT_WORDS = ["tyranny", "freedom", "independence"]
-LOYALIST_WORDS = ["english", "parliament", "allegiance", "loyalty", "obedience"]
+PATRIOT_WORDS = ["tyranny", "freedom", "independence", "oppression", "slavery","rights", "independence", "freedom", "liberty", "country", "American", "Providence"]
+LOYALIST_WORDS = ["english", "parliament", "allegiance", "loyalty", "obedience", "submission", "duty", "subjects", "king", "sovereign", "crown", "allegiance", "rulers", "magistrates", "rebellion", "sedition", "government"]
 
 NEAR_SHARE = 0.03       # look at the 3% of words closest to TARGET
 MIN_COUNT = 50          # skip rarer words (cuts out most OCR fragments)
@@ -67,19 +67,19 @@ def main():
         print(f"'{TARGET}' isn't in the {MODEL_NAME} vocabulary.")
         return
 
-    women = [w for w in PATRIOT_WORDS if w in wv]
-    men = [w for w in LOYALIST_WORDS if w in wv]
+    patriot = [w for w in PATRIOT_WORDS if w in wv]
+    loyalist = [w for w in LOYALIST_WORDS if w in wv]
     print(f"Model: {MODEL_NAME}")
-    print(f"patriot words: {', '.join(women)}")
-    print(f"patriot words:   {', '.join(men)}")
+    print(f"patriot words: {', '.join(patriot)}")
+    print(f"patriot words:   {', '.join(loyalist)}")
 
     # The gender direction: average of the women words minus average of the men words
-    gender_direction = unit(np.mean(wv[women], axis=0) - np.mean(wv[men], axis=0))
+    gender_direction = unit(np.mean(wv[patriot], axis=0) - np.mean(wv[loyalist], axis=0))
     target = unit(wv[TARGET])
 
     # Two scores for every common word
     words = [w for w in wv.index_to_key
-             if wv.get_vecattr(w, "count") >= MIN_COUNT and w not in women + men + [TARGET]]
+             if wv.get_vecattr(w, "count") >= MIN_COUNT and w not in patriot + loyalist + [TARGET]]
     vectors = np.array([unit(wv[w]) for w in words])
     closeness = vectors @ target              # 1. how close to TARGET
     gender = vectors @ gender_direction       # 2. + leans women, - leans men
@@ -92,9 +92,9 @@ def main():
 
     print(f"\nThe {len(near)} words closest to '{TARGET}' (similarity {cutoff:.2f} or more), "
           f"sorted by which way they lean:")
-    print(f"\n  Lean toward WOMEN:")
+    print(f"\n  Lean toward patriot:")
     print("   " + ", ".join(f"{words[i]} ({gender[i]:+.2f})" for i in lean_women))
-    print(f"\n  Lean toward MEN:")
+    print(f"\n  Lean toward loyalist:")
     print("   " + ", ".join(f"{words[i]} ({gender[i]:+.2f})" for i in lean_men))
     print(f"\n  ('{TARGET}' itself scores {float(target @ gender_direction):+.2f})")
 
@@ -108,7 +108,7 @@ def main():
         ax.annotate(words[i], (gender[i], closeness[i]), fontsize=12, color="#2a6f97",
                     xytext=(3, 3), textcoords="offset points")
     ax.axvline(0, color="#8a93a6", lw=1, ls="--")
-    ax.set_xlabel("← leans toward men words          leans toward women words →", fontsize=13)
+    ax.set_xlabel("← leans toward loyalist words          leans toward patriot words →", fontsize=13)
     ax.set_ylabel(f"similarity to '{TARGET}'", fontsize=13)
     ax.set_title(f"Words closest to '{TARGET}', by gender lean ({MODEL_NAME})", fontsize=15)
     ax.spines[["top", "right"]].set_visible(False)

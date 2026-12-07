@@ -34,12 +34,12 @@ SCRIPT_DIR = Path(__file__).parent
 
 # --- Settings ------------------------------------------------------------------
 
-MODEL_NAME = "post-1776"              # which model in models/ to explore
+MODEL_NAME = "pre-1776"              # which model in models/ to explore
 
-WORD = "king"                      # 1. nearest words to this word (also used in 3.)
+WORD = "country"                      # 1. nearest words to this word (also used in 3.)
 TOP_N = 15
 
-SEED_WORDS = ["patriot", "loyalist", "government", "fight"]   # 2. a semantic field
+SEED_WORDS = ["patriot," "loyalist", "tory", "whig"]   # 2. a semantic field
 FIELD_SIZE = 20
 
 PLOT_COUNT = 40                       # 3. how many of WORD's nearest neighbors to plot

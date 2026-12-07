@@ -32,14 +32,14 @@ SCRIPT_DIR = Path(__file__).parent
 
 # --- Change these two lines for each model -------------------------------------
 
-CORPUS_FOLDER = SCRIPT_DIR / "../ocr-results/combined/1776-on"
-MODEL_NAME = "post-1776"
+CORPUS_FOLDER = SCRIPT_DIR / "../ocr-results/combined/pre-1776"
+MODEL_NAME = "pre-1776"
 
 # --- Training settings (keep them the same for every model you'll compare) -----
 
 VECTOR_SIZE = 50   # how many numbers (dimensions) describe each word
 WINDOW = 5          # how many words on each side count as "context"
-MIN_COUNT = 20      # ignore words that appear fewer times than this
+MIN_COUNT = 15      # ignore words that appear fewer times than this
 SG = 1              # 1 = skip-gram (predict the neighbors from the word); 0 = CBOW
 EPOCHS = 5          # how many times to read through the whole corpus
 
