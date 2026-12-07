@@ -32,8 +32,8 @@ SCRIPT_DIR = Path(__file__).parent
 
 # --- Change these two lines for each model -------------------------------------
 
-CORPUS_FOLDER = SCRIPT_DIR / "../ocr-results/combined"
-MODEL_NAME = "sermons-all"
+CORPUS_FOLDER = SCRIPT_DIR / "../ocr-results/combined/1776-on"
+MODEL_NAME = "post-1776"
 
 # --- Training settings (keep them the same for every model you'll compare) -----
 
@@ -99,8 +99,8 @@ def main():
 
     # A quick check that the model learned something sensible.
     # Words are lowercased before training, so the query must be lowercase too.
-    print("\nQuick check, the 8 words closest to 'methodist':")
-    for word, score in model.wv.most_similar("methodist", topn=8):
+    print("\nQuick check, the 8 words closest to 'king':")
+    for word, score in model.wv.most_similar("king", topn=8):
         print(f"  {word:20} {score:.3f}")
 
 

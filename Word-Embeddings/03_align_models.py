@@ -30,7 +30,7 @@ SCRIPT_DIR = Path(__file__).parent
 # --- Settings ------------------------------------------------------------------
 
 # In chronological order. Each must be a model you trained with 01_train_model.py.
-MODEL_NAMES = ["1840-1843", "1861-1865", "1866-1871"]
+MODEL_NAMES = ["pre-1776", "post-1776"]
 
 # Anchor words must appear at least this many times in EVERY period.
 ANCHOR_MIN_COUNT = 50

@@ -33,11 +33,11 @@ SCRIPT_DIR = Path(__file__).parent
 
 # --- Settings ------------------------------------------------------------------
 
-MODEL_NAME = "1861-1865"              # which model in models/ to use
-TARGET = "death"
+MODEL_NAME = "post-1776"              # which model in models/ to use
+TARGET = "king"
 
-WOMEN_WORDS = ["woman", "women", "she", "her", "hers", "herself", "girl", "girls"]
-MEN_WORDS = ["man", "men", "he", "his", "him", "himself", "boy", "boys"]
+PATRIOT_WORDS = ["tyranny", "freedom", "independence"]
+LOYALIST_WORDS = ["english", "parliament", "allegiance", "loyalty", "obedience"]
 
 NEAR_SHARE = 0.03       # look at the 3% of words closest to TARGET
 MIN_COUNT = 50          # skip rarer words (cuts out most OCR fragments)
@@ -67,11 +67,11 @@ def main():
         print(f"'{TARGET}' isn't in the {MODEL_NAME} vocabulary.")
         return
 
-    women = [w for w in WOMEN_WORDS if w in wv]
-    men = [w for w in MEN_WORDS if w in wv]
+    women = [w for w in PATRIOT_WORDS if w in wv]
+    men = [w for w in LOYALIST_WORDS if w in wv]
     print(f"Model: {MODEL_NAME}")
-    print(f"Women words: {', '.join(women)}")
-    print(f"Men words:   {', '.join(men)}")
+    print(f"patriot words: {', '.join(women)}")
+    print(f"patriot words:   {', '.join(men)}")
 
     # The gender direction: average of the women words minus average of the men words
     gender_direction = unit(np.mean(wv[women], axis=0) - np.mean(wv[men], axis=0))

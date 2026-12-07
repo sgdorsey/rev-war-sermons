@@ -29,10 +29,10 @@ SCRIPT_DIR = Path(__file__).parent
 
 # --- Settings ------------------------------------------------------------------
 
-WORD = "missions"
+WORD = "king"
 
 # The same names, in the same order, as in 03_align_models.py
-MODEL_NAMES = ["1840-1843", "1861-1865", "1866-1871"]
+MODEL_NAMES = ["pre-1776", "post-1776"]
 
 TOP_N = 20                 # neighbors to list for each period
 PLOT_NEIGHBORS = 25          # neighbors to draw for each period
